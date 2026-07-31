@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>✨ For My Bestie Jane ✨</title>
+    <!-- Font & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(145deg, #fce4ec 0%, #f8e8ff 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            color: #3d2c3b;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* floating hearts / stars background */
+        .floating-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .float-item {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.2;
+            animation: floatUp 12s infinite alternate ease-in-out;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0px) rotate(0deg) scale(1);
+            }
+            100% {
+                transform: translateY(-60px) rotate(20deg) scale(1.1);
+            }
+        }
+
+        .float-item:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation-duration: 14s;
+        }
+        .float-item:nth-child(2) {
+            top: 70%;
+            left: 90%;
+            animation-duration: 16s;
+        }
+        .float-item:nth-child(3) {
+            top: 40%;
+            left: 15%;
+            animation-duration: 11s;
+            font-size: 3rem;
+        }
+        .float-item:nth-child(4) {
+            top: 80%;
+            left: 20%;
+            animation-duration: 18s;
+        }
+        .float-item:nth-child(5) {
+            top: 20%;
+            left: 80%;
+            animation-duration: 13s;
+        }
+        .float-item:nth-child(6) {
+            top: 55%;
+            left: 70%;
+            animation-duration: 15s;
+            font-size: 2.5rem;
+        }
+
+        /* main card */
+        .card {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 245, 248, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 2.5rem 2.8rem;
+            box-shadow: 0 30px 60px rgba(183, 110, 150, 0.2),
+                0 10px 30px rgba(183, 110, 150, 0.1),
+                inset 0 1px 2px rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: scale(1.01);
+        }
+
+        /* avatar with pulse */
+        .avatar-wrapper {
+            position: relative;
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 12px 28px rgba(183, 110, 150, 0.3);
+            border: 4px solid #fff;
+            transition: all 0.3s ease;
+            display: block;
+            background: linear-gradient(135deg, #f8a4b8, #d8a0e0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: white;
+        }
+
+        .avatar-ring {
+            position: absolute;
+            top: -6px;
+            left: -6px;
+            width: 142px;
+            height: 142px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            border-top: 3px solid #ff8aae;
+            border-right: 3px solid #c084d8;
+            animation: spinRing 6s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes spinRing {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .avatar-pulse {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: rgba(255, 138, 174, 0.2);
+            animation: pulseRing 2.5s infinite ease-out;
+            pointer-events: none;
+        }
+
+        @keyframes pulseRing {
+            0% {
+                transform: scale(0.9);
+                opacity: 0.6;
+            }
+            100% {
+                transform: scale(1.4);
+                opacity: 0;
+            }
+        }
+
+        /* name & title */
+        .name {
+            font-size: 2.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #a55b7c, #c084d8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.2rem;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #7a5a6e;
+            background: rgba(255, 255, 255, 0.5);
+            display: inline-block;
+            padding: 0.2rem 1.8rem;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+            margin-bottom: 1.8rem;
+            letter-spacing: 0.3px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .bio {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #4f3a4a;
+            max-width: 480px;
+            margin: 0 auto 2rem;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 0.8rem 1.8rem;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .from-note {
+            font-size: 0.95rem;
+            color: #7a5a6e;
+            margin-top: 0.5rem;
+            font-weight: 600;
+            opacity: 0.8;
+        }
+
+        /* message button */
+        .msg-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: linear-gradient(135deg, #f8a4b8, #d8a0e0);
+            border: none;
+            padding: 0.9rem 2.8rem;
+            border-radius: 60px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(200, 120, 170, 0.3);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(4px);
+            letter-spacing: 0.3px;
+        }
+
+        .msg-btn i {
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+
+        .msg-btn:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 18px 36px rgba(200, 120, 170, 0.4);
+            background: linear-gradient(135deg, #ffb3c6, #e0b0eb);
+        }
+
+        .msg-btn:hover i {
+            transform: translateX(6px) rotate(-10deg);
+        }
+
+        .msg-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* footer love */
+        .footer-note {
+            margin-top: 2.2rem;
+            font-size: 0.9rem;
+            color: #7f6175;
+            letter-spacing: 0.3px;
+            opacity: 0.7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .footer-note i {
+            color: #f58b9f;
+            animation: heartBeat 1.8s infinite;
+        }
+
+        @keyframes heartBeat {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            15% {
+                transform: scale(1.3);
+            }
+            30% {
+                transform: scale(1);
+            }
+            45% {
+                transform: scale(1.2);
+            }
+            60% {
+                transform: scale(1);
+            }
+        }
+
+        /* responsive */
+        @media (max-width: 600px) {
+            .card {
+                padding: 2rem 1.5rem;
+                border-radius: 32px;
+            }
+            .name {
+                font-size: 2rem;
+            }
+            .avatar-wrapper {
+                width: 110px;
+                height: 110px;
+            }
+            .avatar {
+                width: 110px;
+                height: 110px;
+                font-size: 3rem;
+            }
+            .avatar-ring {
+                width: 122px;
+                height: 122px;
+            }
+            .avatar-pulse {
+                width: 130px;
+                height: 130px;
+            }
+            .bio {
+                font-size: 0.95rem;
+                padding: 0.6rem 1.2rem;
+            }
+            .msg-btn {
+                padding: 0.7rem 2rem;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .card {
+                padding: 1.6rem 1rem;
+            }
+            .name {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* extra sparkle */
+        .sparkle {
+            display: inline-block;
+            animation: sparkle 2.4s infinite;
+        }
+        @keyframes sparkle {
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: scale(0.9);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- floating background elements -->
+    <div class="floating-bg">
+        <span class="float-item">🌸</span>
+        <span class="float-item">✨</span>
+        <span class="float-item">🌷</span>
+        <span class="float-item">💕</span>
+        <span class="float-item">🦋</span>
+        <span class="float-item">🌟</span>
+    </div>
+
+    <!-- main card -->
+    <div class="card">
+        <!-- avatar with animation -->
+        <div class="avatar-wrapper">
+            <div class="avatar-pulse"></div>
+            <div class="avatar-ring"></div>
+            <div class="avatar">
+                <i class="fas fa-gem" style="filter: drop-shadow(0 2px 8px rgba(255,255,255,0.3));"></i>
+            </div>
+        </div>
+
+        <!-- name & title -->
+        <h1 class="name">Jane <span style="background: none; -webkit-text-fill-color: initial; color: #d48b9f;">✨</span></h1>
+        <div class="subtitle">
+            <i class="fas fa-crown" style="margin-right: 8px; color: #d4a0c0;"></i>
+            my favorite person
+        </div>
+
+        <!-- bio / quote -->
+        <p class="bio">
+            <i class="fas fa-quote-left" style="margin-right: 8px; opacity: 0.5;"></i>
+            sunshine in human form, best hugs, and the keeper of all my secrets.
+            <i class="fas fa-quote-right" style="margin-left: 8px; opacity: 0.5;"></i>
+        </p>
+        
+        <div class="from-note">
+            <i class="fas fa-pen-fancy" style="margin-right: 6px;"></i>
+            made with love from your bestie, Joe
+        </div>
+
+        <!-- call to action -->
+        <button class="msg-btn" onclick="showLove()">
+            <i class="fas fa-envelope"></i> send her some love
+            <i class="fas fa-heart" style="margin-left: 4px; color: #ffd1dc;"></i>
+        </button>
+
+        <!-- footer note -->
+        <div class="footer-note">
+            <span>made with</span>
+            <i class="fas fa-heart"></i>
+            <span>for my bestie ·</span>
+            <span class="sparkle">✨</span>
+            <span>always</span>
+        </div>
+    </div>
+
+    <script>
+        // simple interactive message
+        function showLove() {
+            const messages = [
+                '💖 bestie forever! 💖',
+                '✨ you make everything brighter ✨',
+                '🌷 sending you a big hug 🌷',
+                '🦋 you are magical! 🦋',
+                '🌟 you deserve all the good things 🌟',
+                '💕 so grateful for you! 💕',
+                '🌺 my favorite human! 🌺'
+            ];
+            const random = messages[Math.floor(Math.random() * messages.length)];
+
+            // create a cute toast
+            const toast = document.createElement('div');
+            toast.innerHTML = random;
+            toast.style.position = 'fixed';
+            toast.style.bottom = '30px';
+            toast.style.left = '50%';
+            toast.style.transform = 'translateX(-50%) scale(0.8)';
+            toast.style.background = 'rgba(255, 245, 248, 0.9)';
+            toast.style.backdropFilter = 'blur(12px)';
+            toast.style.padding = '0.8rem 2rem';
+            toast.style.borderRadius = '60px';
+            toast.style.fontWeight = '600';
+            toast.style.fontSize = '1.2rem';
+            toast.style.color = '#4f3a4a';
+            toast.style.boxShadow = '0 16px 40px rgba(183, 110, 150, 0.2)';
+            toast.style.border = '1px solid rgba(255,255,255,0.5)';
+            toast.style.zIndex = '999';
+            toast.style.fontFamily = "'Quicksand', sans-serif";
+            toast.style.transition = 'all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)';
+            toast.style.opacity = '0';
+            toast.style.pointerEvents = 'none';
+
+            document.body.appendChild(toast);
+
+            // animate in
+            requestAnimationFrame(() => {
+                toast.style.opacity = '1';
+                toast.style.transform = 'translateX(-50%) scale(1)';
+            });
+
+            // remove after 3s
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(-50%) scale(0.8)';
+                setTimeout(() => {
+                    if (toast.parentNode) toast.remove();
+                }, 350);
+            }, 3000);
+        }
+
+        // extra: small sparkle on card load
+        document.addEventListener('DOMContentLoaded', () => {
+            const card = document.querySelector('.card');
+            card.style.animation = 'fadeInUp 0.7s ease forwards';
+            // inject keyframe if not exists
+            if (!document.getElementById('cardAnim')) {
+                const style = document.createElement('style');
+                style.id = 'cardAnim';
+                style.textContent = `
+                            @keyframes fadeInUp {
+                                0% { opacity: 0; transform: translateY(30px) scale(0.96); }
+                                100% { opacity: 1; transform: translateY(0) scale(1); }
+                            }
+                        `;
+                document.head.appendChild(style);
+            }
+        });
+    </script>
+</body>
+</html>
